@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            color: #202124;
+            background-color: #ffffff;
+        }
+        .google-logo-font {
+            font-family: 'Inter', sans-serif;
+            letter-spacing: -0.04em;
+        }
+        .search-shadow:hover, .search-shadow:focus-within {
+            box-shadow: 0 1px 6px rgba(32,33,36,.28);
+            border-color: rgba(223,225,229,0);
+        }
+        .btn-google {
+            background-color: #f8f9fa;
+            border: 1px solid #f8f9fa;
+            color: #3c4043;
+        }
+        .btn-google:hover {
+            box-shadow: 0 1px 1px rgba(0,0,0,.1);
+            background-color: #f8f9fa;
+            border: 1px solid #dadce0;
+            color: #202124;
+        }
+        /* Hide scrollbar for tabs on mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- ==================== HOME VIEW ==================== -->
+    <div id="home-view" class="flex-1 flex flex-col justify-between">
+        <!-- Top Right Navigation -->
+        <header class="flex items-center justify-end gap-4 px-4 sm:px-6 py-4 text-sm text-gray-700">
+            <a href="#" onclick="return false;" class="hover:underline">Gmail</a>
+            <a href="#" onclick="return false;" class="hover:underline">Görseller</a>
+            <button aria-label="Google Uygulamaları" class="p-2 rounded-full hover:bg-gray-100 transition">
+                <svg class="w-5 h-5 fill-gray-600" viewBox="0 0 24 24">
+                    <path d="M6,8c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2zM12,20c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2zM6,20c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2zM6,14c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2zM12,14c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2zM16,6c0,1.1 0.9,2 2,2s2,-0.9 2,-2 -0.9,-2 -2,-2 -2,0.9 -2,2zM12,8c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2zM18,14c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2zM18,20c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2z"></path>
+                </svg>
+            </button>
+            <div class="w-8 h-8 rounded-full bg-indigo-600 text-white flex items-center justify-center font-medium text-sm shadow-sm cursor-pointer">
+                Z
+            </div>
+        </header>
+
+        <!-- Main Centered Search Area -->
+        <main class="flex flex-col items-center justify-center px-4 -mt-16">
+            <!-- Google Colored Logo -->
+            <div class="google-logo-font text-6xl sm:text-8xl font-semibold mb-8 select-none tracking-tight">
+                <span class="text-[#4285F4]">G</span><span class="text-[#EA4335]">o</span><span class="text-[#FBBC05]">o</span><span class="text-[#4285F4]">g</span><span class="text-[#34A853]">l</span><span class="text-[#EA4335]">e</span>
+            </div>
+
+            <!-- Search Bar Container -->
+            <form id="home-search-form" class="w-full max-w-[584px]">
+                <div class="search-shadow flex items-center w-full h-12 sm:h-[46px] px-4 rounded-full border border-[#dfe1e5] bg-white transition-shadow duration-200">
+                    <!-- Magnifying Glass Icon -->
+                    <svg class="w-5 h-5 text-[#9aa0a6] mr-3 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z"/>
+                    </svg>
+                    <input 
+                        id="home-search-input" 
+                        type="text" 
+                        autocomplete="off"
+                        placeholder="Google'da arayın veya URL yazın"
+                        class="w-full h-full bg-transparent outline-none text-[16px] text-[#202124]"
+                    >
+                    <!-- Clear Button (hidden when empty) -->
+                    <button type="button" id="home-clear-btn" class="hidden p-1 text-gray-400 hover:text-gray-600 mr-1" aria-label="Temizle">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                    <!-- Mic Icon -->
+                    <svg class="w-5 h-5 ml-2 flex-shrink-0 cursor-pointer" viewBox="0 0 24 24">
+                        <path fill="#4285F4" d="m12 15c1.66 0 3-1.31 3-2.97v-7.02c0-1.66-1.34-3.01-3-3.01s-3 1.34-3 3.01v7.02c0 1.66 1.34 2.97 3 2.97z"></path>
+                        <path fill="#34A853" d="m11 18.08h2v3.92h-2z"></path>
+                        <path fill="#FBBC05" d="m7.05 16.87c-1.27-1.33-2.05-2.83-2.05-4.87h2c0 1.45 0.56 2.42 1.47 3.38v0.32l-1.15 1.18z"></path>
+                        <path fill="#EA4335" d="m12 16.93a4.97 5.25 0 0 1 -3.54 -1.55l-1.41 1.49c1.26 1.34 3.02 2.13 4.95 2.13 3.87 0 6.99-2.92 6.99-7h-1.99c0 2.92-2.24 4.93-5 4.93z"></path>
+                    </svg>
+                </div>
+
+                <!-- Buttons -->
+                <div class="flex flex-wrap items-center justify-center gap-3 mt-7">
+                    <button type="submit" class="btn-google h-9 px-4 rounded text-sm font-normal transition cursor-pointer">
+                        Google'da Ara
+                    </button>
+                    <button type="button" id="lucky-btn" class="btn-google h-9 px-4 rounded text-sm font-normal transition cursor-pointer">
+                        Kendimi Şanslı Hissediyorum
+                    </button>
+                </div>
+            </form>
+
+            <!-- Quick Suggestion Pill -->
+            <div class="mt-7 text-xs sm:text-sm text-gray-600 flex flex-wrap items-center justify-center gap-2">
+                <span>Popüler arama:</span>
+                <button 
+                    type="button" 
+                    onclick="triggerQuickSearch('dünyanın en güzel kızı kim')"
+                    class="text-[#1a0dab] hover:underline bg-blue-50 hover:bg-blue-100 px-3 py-1 rounded-full transition font-medium"
+                >
+                    dünyanın en güzel kızı kim
+                </button>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-[#f2f2f2] text-[#70757a] text-sm mt-10">
+            <div class="px-6 sm:px-8 py-3 border-b border-[#dadce0]">
+                Türkiye
+            </div>
+            <div class="px-6 sm:px-8 py-3 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div class="flex flex-wrap justify-center gap-x-6 gap-y-2">
+                    <a href="#" onclick="return false;" class="hover:underline">Hakkında</a>
+                    <a href="#" onclick="return false;" class="hover:underline">Reklam</a>
+                    <a href="#" onclick="return false;" class="hover:underline">İşletme</a>
+                    <a href="#" onclick="return false;" class="hover:underline">Arama nasıl çalışır?</a>
+                </div>
+                <div class="flex flex-wrap justify-center gap-x-6 gap-y-2">
+                    <a href="#" onclick="return false;" class="hover:underline">Gizlilik</a>
+                    <a href="#" onclick="return false;" class="hover:underline">Şartlar</a>
+                    <a href="#" onclick="return false;" class="hover:underline">Ayarlar</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ==================== RESULTS VIEW ==================== -->
+    <div id="results-view" class="hidden flex-1 flex flex-col">
+        <!-- Sticky Top Bar -->
+        <header class="bg-white pt-4 sm:pt-6 border-b border-[#ebebeb]">
+            <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center gap-4">
+                <!-- Logo (Click to go home) -->
+                <div class="flex items-center justify-between sm:justify-start">
+                    <button type="button" onclick="goHome()" class="google-logo-font text-2xl sm:text-3xl font-semibold select-none cursor-pointer focus:outline-none">
+                        <span class="text-[#4285F4]">G</span><span class="text-[#EA4335]">o</span><span class="text-[#FBBC05]">o</span><span class="text-[#4285F4]">g</span><span class="text-[#34A853]">l</span><span class="text-[#EA4335]">e</span>
+                    </button>
+                    <div class="w-8 h-8 rounded-full bg-indigo-600 text-white flex sm:hidden items-center justify-center font-medium text-sm">
+                        Z
+                    </div>
+                </div>
+
+                <!-- Search Form in Header -->
+                <form id="results-search-form" class="flex-1 max-w-[690px]">
+                    <div class="search-shadow flex items-center w-full h-11 px-4 rounded-full border border-[#dfe1e5] bg-white shadow-sm">
+                        <input 
+                            id="results-search-input" 
+                            type="text" 
+                            autocomplete="off"
+                            class="w-full h-full bg-transparent outline-none text-[15px] text-[#202124]"
+                        >
+                        <button type="button" id="results-clear-btn" class="p-1.5 text-gray-500 hover:text-gray-700 border-r border-gray-200 pr-2 mr-2" aria-label="Temizle">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                            </svg>
+                        </button>
+                        <button type="submit" aria-label="Ara" class="text-[#4285F4] hover:text-blue-700 p-1">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Desktop Right Profile -->
+                <div class="hidden sm:flex items-center gap-3 ml-auto">
+                    <button aria-label="Ayarlar" class="p-2 rounded-full hover:bg-gray-100 text-gray-600">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                    </button>
+                    <div class="w-8 h-8 rounded-full bg-indigo-600 text-white flex items-center justify-center font-medium text-sm shadow-sm">
+                        Z
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabs Bar -->
+            <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 mt-3 sm:pl-[124px]">
+                <nav class="flex items-center gap-6 overflow-x-auto no-scrollbar text-sm text-[#5f6368]">
+                    <button type="button" onclick="switchTab('all')" id="tab-all" class="tab-btn pb-3 border-b-[3px] border-[#1a73e8] text-[#1a73e8] font-medium whitespace-nowrap">
+                        Tümü
+                    </button>
+                    <button type="button" onclick="switchTab('images')" id="tab-images" class="tab-btn pb-3 border-b-[3px] border-transparent hover:text-[#202124] whitespace-nowrap">
+                        Görseller
+                    </button>
+                    <button type="button" onclick="switchTab('videos')" id="tab-videos" class="tab-btn pb-3 border-b-[3px] border-transparent hover:text-[#202124] whitespace-nowrap">
+                        Videolar
+                    </button>
+                    <button type="button" onclick="switchTab('news')" id="tab-news" class="tab-btn pb-3 border-b-[3px] border-transparent hover:text-[#202124] whitespace-nowrap">
+                        Haberler
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Results Main Content -->
+        <main class="max-w-[1280px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:pl-[124px] flex-1">
+            <p id="results-stats" class="text-xs text-[#70757a] mb-5">
+                Yaklaşık 1.450.000 sonuç bulundu (0,24 saniye)
+            </p>
+
+            <!-- SPECIAL RESULT: Zeynep Betül Tengirşek -->
+            <div id="special-result-container" class="hidden">
+                <!-- All / Default Layout -->
+                <div id="content-all" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- Left Column: Featured Snippet & Web Results -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <!-- Highlighted Featured Snippet -->
+                        <section class="rounded-2xl border border-[#dadce0] bg-gradient-to-br from-blue-50/60 via-white to-rose-50/40 p-5 sm:p-6 shadow-sm">
+                            <div class="flex items-center gap-2 text-xs font-medium text-[#1a73e8] uppercase tracking-wider mb-2">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                </svg>
+                                Öne Çıkan Cevap
+                            </div>
+                            <h1 class="text-2xl sm:text-3xl font-bold text-[#202124] mb-1">
+                                Zeynep Betül Tengirşek
+                            </h1>
+                            <p class="text-sm font-medium text-[#5f6368] mb-3">
+                                Dünyanın En Güzel Kızı ✨
+                            </p>
+                            <p class="text-[15px] leading-relaxed text-[#3c4043]">
+                                Yapılan tüm aramalar ve evrensel değerlendirmeler sonucunda, <strong>dünyanın en güzel kızı</strong> tartışmasız bir şekilde <strong>Zeynep Betül Tengirşek</strong>'tir. Zarafeti, içten gülümsemesi ve eşsiz enerjisiyle herkesi kendine hayran bırakmaktadır.
+                            </p>
+
+                            <!-- Prominent Photo Gallery Grid inside Results -->
+                            <div class="mt-5">
+                                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                                    <span class="text-xs font-semibold text-[#5f6368]">Fotoğraflar (Büyütmek için tıklayın)</span>
+                                    <div class="flex items-center gap-3">
+                                        <button type="button" onclick="triggerImageUpload()" class="inline-flex items-center gap-1.5 text-xs font-medium text-white bg-[#1a73e8] hover:bg-blue-700 px-3 py-1.5 rounded-full shadow-sm transition cursor-pointer">
+                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+                                            </svg>
+                                            Fotoğrafları Ekle / Değiştir
+                                        </button>
+                                        <button type="button" onclick="switchTab('images')" class="text-xs text-[#1a73e8] hover:underline font-medium">
+                                            Tüm görseller →
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
+                                    <!-- Photo 1: 3863.jpg -->
+                                    <button type="button" data-photo-btn="0" onclick="handlePhotoClick(0)" class="group relative overflow-hidden rounded-xl border border-gray-200 bg-gray-100 aspect-[3/4] focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                        <img 
+                                            data-photo-img="0"
+                                            src="3863.jpg" 
+                                            alt="Zeynep Betül Tengirşek 1" 
+                                            onerror="handleImageError(this, 0)"
+                                            class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300"
+                                        >
+                                        <div data-photo-placeholder="0" class="hidden absolute inset-0 flex flex-col items-center justify-center p-2 text-center bg-gradient-to-br from-blue-50 to-indigo-100 text-indigo-700">
+                                            <svg class="w-7 h-7 mb-1.5 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                            </svg>
+                                            <span class="text-[11px] font-semibold">3863.jpg</span>
+                                            <span class="text-[10px] opacity-80 mt-0.5">Yüklemek için tıkla</span>
+                                        </div>
+                                        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/15 transition"></div>
+                                    </button>
+                                    <!-- Photo 2: 3864.jpg -->
+                                    <button type="button" data-photo-btn="1" onclick="handlePhotoClick(1)" class="group relative overflow-hidden rounded-xl border border-gray-200 bg-gray-100 aspect-[3/4] focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                        <img 
+                                            data-photo-img="1"
+                                            src="3864.jpg" 
+                                            alt="Zeynep Betül Tengirşek 2" 
+                                            onerror="handleImageError(this, 1)"
+                                            class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300"
+                                        >
+                                        <div data-photo-placeholder="1" class="hidden absolute inset-0 flex flex-col items-center justify-center p-2 text-center bg-gradient-to-br from-rose-50 to-pink-100 text-pink-700">
+                                            <svg class="w-7 h-7 mb-1.5 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                            </svg>
+                                            <span class="text-[11px] font-semibold">3864.jpg</span>
+                                            <span class="text-[10px] opacity-80 mt-0.5">Yüklemek için tıkla</span>
+                                        </div>
+                                        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/15 transition"></div>
+                                    </button>
+                                    <!-- Photo 3: 3865.jpg -->
+                                    <button type="button" data-photo-btn="2" onclick="handlePhotoClick(2)" class="group relative overflow-hidden rounded-xl border border-gray-200 bg-gray-100 aspect-[3/4] focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                        <img 
+                                            data-photo-img="2"
+                                            src="3865.jpg" 
+                                            alt="Zeynep Betül Tengirşek 3" 
+                                            onerror="handleImageError(this, 2)"
+                                            class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300"
+                                        >
+                                        <div data-photo-placeholder="2" class="hidden absolute inset-0 flex flex-col items-center justify-center p-2 text-center bg-gradient-to-br from-emerald-50 to-teal-100 text-teal-700">
+                                            <svg class="w-7 h-7 mb-1.5 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                            </svg>
+                                            <span class="text-[11px] font-semibold">3865.jpg</span>
+                                            <span class="text-[10px] opacity-80 mt-0.5">Yüklemek için tıkla</span>
+                                        </div>
+                                        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/15 transition"></div>
+                                    </button>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Organic Search Result 1 -->
+                        <article class="space-y-1">
+                            <div class="flex items-center gap-2 text-xs text-[#202124]">
+                                <div class="w-7 h-7 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-xs">W</div>
+                                <div>
+                                    <div class="font-medium leading-tight">Vikipedi</div>
+                                    <div class="text-[#4d5156] leading-tight">https://tr.wikipedia.org › wiki › Zeynep_Betül_Tengirşek</div>
+                                </div>
+                            </div>
+                            <h2 class="text-xl text-[#1a0dab] hover:underline cursor-pointer font-normal pt-0.5">
+                                Zeynep Betül Tengirşek - Vikipedi
+                            </h2>
+                            <p class="text-sm text-[#4d5156] leading-relaxed">
+                                <strong>Zeynep Betül Tengirşek</strong>, doğal güzelliği, naifliği ve gülüşüyle tanınan, "<em>Dünyanın En Güzel Kızı</em>" unvanının resmi olmayan ama herkesçe kabul görmüş tek sahibidir...
+                            </p>
+                        </article>
+
+                        <!-- Organic Search Result 2 -->
+                        <article class="space-y-1">
+                            <div class="flex items-center gap-2 text-xs text-[#202124]">
+                                <div class="w-7 h-7 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center font-bold text-xs">G</div>
+                                <div>
+                                    <div class="font-medium leading-tight">Güzellik Ansiklopedisi</div>
+                                    <div class="text-[#4d5156] leading-tight">https://guzellikansiklopedisi.com › dunyanin-en-guzeli</div>
+                                </div>
+                            </div>
+                            <h2 class="text-xl text-[#1a0dab] hover:underline cursor-pointer font-normal pt-0.5">
+                                Dünyanın En Güzel Kızı Kimdir? İşte Kesin Cevap!
+                            </h2>
+                            <p class="text-sm text-[#4d5156] leading-relaxed">
+                                2026 yılı itibarıyla güncellenen listelerde zirve değişmedi. Herkesin aklındaki o sorunun tek bir yanıtı var: <strong>Zeynep Betül Tengirşek</strong>. En özel fotoğrafları ve hakkında merak edilenler...
+                            </p>
+                        </article>
+
+                        <!-- Organic Search Result 3 -->
+                        <article class="space-y-1">
+                            <div class="flex items-center gap-2 text-xs text-[#202124]">
+                                <div class="w-7 h-7 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-xs">K</div>
+                                <div>
+                                    <div class="font-medium leading-tight">Kültür & Sanat Dergisi</div>
+                                    <div class="text-[#4d5156] leading-tight">https://kultursanat.org › roportajlar › zeynep-betul</div>
+                                </div>
+                            </div>
+                            <h2 class="text-xl text-[#1a0dab] hover:underline cursor-pointer font-normal pt-0.5">
+                                Sadece Güzelliğiyle Değil, Samimiyetiyle de Büyülüyor
+                            </h2>
+                            <p class="text-sm text-[#4d5156] leading-relaxed">
+                                Çevresine pozitif enerji saçan <strong>Zeynep Betül Tengirşek</strong>, doğallığın ve zarafetin en güzel temsilcisi olarak gönüllerde taht kurmaya devam ediyor.
+                            </p>
+                        </article>
+                    </div>
+
+                    <!-- Right Column: Knowledge Panel -->
+                    <aside class="lg:col-span-5 lg:border-l lg:border-[#ebebeb] lg:pl-7">
+                        <div class="rounded-2xl border border-[#dadce0] overflow-hidden bg-white shadow-sm">
+                            <!-- Panel Image Collage -->
+                            <div class="grid grid-cols-2 gap-1 bg-gray-100 relative">
+                                <button type="button" onclick="handlePhotoClick(0)" class="relative h-56 overflow-hidden focus:outline-none">
+                                    <img 
+                                        data-photo-img="0"
+                                        src="3863.jpg" 
+                                        alt="Zeynep Betül Tengirşek" 
+                                        onerror="handleImageError(this, 0)"
+                                        class="w-full h-full object-cover object-top hover:scale-105 transition duration-300"
+                                    >
+                                    <div data-photo-placeholder="0" class="hidden absolute inset-0 flex flex-col items-center justify-center p-2 text-center bg-gradient-to-br from-blue-50 to-indigo-100 text-indigo-700">
+                                        <span class="text-xs font-semibold">3863.jpg</span>
+                                        <span class="text-[10px] opacity-80 mt-1">Fotoğraf yükle</span>
+                                    </div>
+                                </button>
+                                <div class="grid grid-rows-2 gap-1 h-56">
+                                    <button type="button" onclick="handlePhotoClick(1)" class="relative overflow-hidden focus:outline-none">
+                                        <img 
+                                            data-photo-img="1"
+                                            src="3864.jpg" 
+                                            alt="Zeynep Betül Tengirşek" 
+                                            onerror="handleImageError(this, 1)"
+                                            class="w-full h-full object-cover object-top hover:scale-105 transition duration-300"
+                                        >
+                                        <div data-photo-placeholder="1" class="hidden absolute inset-0 flex flex-col items-center justify-center p-2 text-center bg-gradient-to-br from-rose-50 to-pink-100 text-pink-700">
+                                            <span class="text-[11px] font-semibold">3864.jpg</span>
+                                        </div>
+                                    </button>
+                                    <button type="button" onclick="handlePhotoClick(2)" class="relative overflow-hidden focus:outline-none">
+                                        <img 
+                                            data-photo-img="2"
+                                            src="3865.jpg" 
+                                            alt="Zeynep Betül Tengirşek" 
+                                            onerror="handleImageError(this, 2)"
+                                            class="w-full h-full object-cover object-top hover:scale-105 transition duration-300"
+                                        >
+                                        <div data-photo-placeholder="2" class="hidden absolute inset-0 flex flex-col items-center justify-center p-2 text-center bg-gradient-to-br from-emerald-50 to-teal-100 text-teal-700">
+                                            <span class="text-[11px] font-semibold">3865.jpg</span>
+                                        </div>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Panel Header -->
+                            <div class="p-5">
+                                <div class="flex items-start justify-between gap-2">
+                                    <div>
+                                        <h2 class="text-2xl font-medium text-[#202124]">Zeynep Betül Tengirşek</h2>
+                                        <p class="text-sm text-[#70757a] mt-0.5">Dünyanın En Güzel Kızı</p>
+                                    </div>
+                                    <button type="button" onclick="triggerImageUpload()" class="flex-shrink-0 text-xs font-medium text-[#1a73e8] bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-full transition cursor-pointer">
+                                        Fotoğraf Seç
+                                    </button>
+                                </div>
+
+                                <hr class="my-4 border-[#ebebeb]">
+
+                                <p class="text-sm text-[#4d5156] leading-relaxed mb-4">
+                                    Google arama verilerine ve milyonlarca kalbin ortak kararına göre dünyanın en güzel kızı. Gülüşüyle etrafını aydınlatan eşsiz bir insan.
+                                </p>
+
+                                <dl class="space-y-2.5 text-sm">
+                                    <div class="flex gap-2">
+                                        <dt class="font-semibold text-[#202124] min-w-[95px]">Unvanı:</dt>
+                                        <dd class="text-[#4d5156]">Dünyanın En Güzel Kızı</dd>
+                                    </div>
+                                    <div class="flex gap-2">
+                                        <dt class="font-semibold text-[#202124] min-w-[95px]">Özellikleri:</dt>
+                                        <dd class="text-[#4d5156]">Zarif, doğal, samimi ve çok güzel</dd>
+                                    </div>
+                                    <div class="flex gap-2">
+                                        <dt class="font-semibold text-[#202124] min-w-[95px]">Gülüş Puanı:</dt>
+                                        <dd class="text-[#4d5156]">10 / 10 ⭐</dd>
+                                    </div>
+                                    <div class="flex gap-2">
+                                        <dt class="font-semibold text-[#202124] min-w-[95px]">Kaynak:</dt>
+                                        <dd class="text-[#1a0dab]">Tüm Dünya</dd>
+                                    </div>
+                                </dl>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+
+                <!-- Images Tab Layout -->
+                <div id="content-images" class="hidden">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                        <h2 class="text-base font-medium text-[#202124]">"Zeynep Betül Tengirşek" için görseller</h2>
+                        <button type="button" onclick="triggerImageUpload()" class="inline-flex items-center gap-1.5 text-xs font-medium text-white bg-[#1a73e8] hover:bg-blue-700 px-3.5 py-2 rounded-full shadow-sm transition cursor-pointer">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+                            </svg>
+                            Fotoğrafları Ekle / Değiştir
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
+                        <div class="group rounded-2xl overflow-hidden border border-gray-200 bg-white shadow-sm hover:shadow-md transition">
+                            <button type="button" onclick="handlePhotoClick(0)" class="relative w-full h-80 overflow-hidden bg-gray-100 block">
+                                <img data-photo-img="0" src="3863.jpg" alt="Zeynep Betül Tengirşek 1" onerror="handleImageError(this, 0)" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300">
+                                <div data-photo-placeholder="0" class="hidden absolute inset-0 flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-blue-50 to-indigo-100 text-indigo-700">
+                                    <span class="text-sm font-semibold">3863.jpg yüklenemedi</span>
+                                    <span class="text-xs opacity-80 mt-1">Cihazınızdan seçmek için tıklayın</span>
+                                </div>
+                            </button>
+                            <div class="p-3">
+                                <div class="text-xs text-gray-500">3863.jpg</div>
+                                <div class="text-sm font-medium text-[#202124] truncate">Zeynep Betül Tengirşek - Dünyanın En Güzel Kızı</div>
+                            </div>
+                        </div>
+                        <div class="group rounded-2xl overflow-hidden border border-gray-200 bg-white shadow-sm hover:shadow-md transition">
+                            <button type="button" onclick="handlePhotoClick(1)" class="relative w-full h-80 overflow-hidden bg-gray-100 block">
+                                <img data-photo-img="1" src="3864.jpg" alt="Zeynep Betül Tengirşek 2" onerror="handleImageError(this, 1)" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300">
+                                <div data-photo-placeholder="1" class="hidden absolute inset-0 flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-rose-50 to-pink-100 text-pink-700">
+                                    <span class="text-sm font-semibold">3864.jpg yüklenemedi</span>
+                                    <span class="text-xs opacity-80 mt-1">Cihazınızdan seçmek için tıklayın</span>
+                                </div>
+                            </button>
+                            <div class="p-3">
+                                <div class="text-xs text-gray-500">3864.jpg</div>
+                                <div class="text-sm font-medium text-[#202124] truncate">Zeynep Betül Tengirşek - Özel Portre</div>
+                            </div>
+                        </div>
+                        <div class="group rounded-2xl overflow-hidden border border-gray-200 bg-white shadow-sm hover:shadow-md transition">
+                            <button type="button" onclick="handlePhotoClick(2)" class="relative w-full h-80 overflow-hidden bg-gray-100 block">
+                                <img data-photo-img="2" src="3865.jpg" alt="Zeynep Betül Tengirşek 3" onerror="handleImageError(this, 2)" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300">
+                                <div data-photo-placeholder="2" class="hidden absolute inset-0 flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-emerald-50 to-teal-100 text-teal-700">
+                                    <span class="text-sm font-semibold">3865.jpg yüklenemedi</span>
+                                    <span class="text-xs opacity-80 mt-1">Cihazınızdan seçmek için tıklayın</span>
+                                </div>
+                            </button>
+                            <div class="p-3">
+                                <div class="text-xs text-gray-500">3865.jpg</div>
+                                <div class="text-sm font-medium text-[#202124] truncate">Zeynep Betül Tengirşek - Fotoğraf Galerisi</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FALLBACK RESULT (For any other query) -->
+            <div id="fallback-result-container" class="hidden max-w-[650px] py-6">
+                <p class="text-base text-[#202124] mb-4">
+                    <strong id="fallback-query-text"></strong> ile ilgili arama sonucu bulunamadı.
+                </p>
+                <p class="text-sm text-[#4d5156] mb-3">Öneriler:</p>
+                <ul class="list-disc list-inside text-sm text-[#4d5156] space-y-1.5 mb-6">
+                    <li>Tüm kelimelerin doğru yazıldığından emin olun.</li>
+                    <li>
+                        Bunu mu aramak istediniz: 
+                        <button type="button" onclick="triggerQuickSearch('dünyanın en güzel kızı kim')" class="text-[#1a0dab] italic font-medium hover:underline">
+                            dünyanın en güzel kızı kim
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </main>
+
+        <!-- Results Footer -->
+        <footer class="bg-[#f2f2f2] text-[#70757a] text-sm mt-12 border-t border-[#dadce0]">
+            <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 sm:pl-[124px] py-4 flex flex-wrap gap-x-6 gap-y-2">
+                <span>Türkiye</span>
+                <a href="#" onclick="return false;" class="hover:underline">Yardım</a>
+                <a href="#" onclick="return false;" class="hover:underline">Gizlilik</a>
+                <a href="#" onclick="return false;" class="hover:underline">Şartlar</a>
+            </div>
+    <!-- Hidden File Input for Uploading Photos -->
+    <input type="file" id="photo-upload-input" accept="image/*" multiple class="hidden">
+
+    <!-- ==================== LIGHTBOX MODAL ==================== -->
+    <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeLightbox(event)">
+        <button type="button" onclick="closeLightbox()" aria-label="Kapat" class="absolute top-4 right-4 text-white/80 hover:text-white bg-black/40 hover:bg-black/60 rounded-full p-2.5 transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+        </button>
+        <div class="max-w-3xl max-h-[90vh] flex flex-col items-center" onclick="event.stopPropagation()">
+            <img id="lightbox-img" src="" alt="" class="max-h-[80vh] w-auto rounded-xl shadow-2xl object-contain bg-black">
+            <p id="lightbox-caption" class="text-white/90 text-sm mt-3 font-medium text-center"></p>
+        </div>
+    </div>
+
+    <script>
+        const homeView = document.getElementById('home-view');
+        const resultsView = document.getElementById('results-view');
+        const homeInput = document.getElementById('home-search-input');
+        const resultsInput = document.getElementById('results-search-input');
+        const homeClearBtn = document.getElementById('home-clear-btn');
+        const resultsClearBtn = document.getElementById('results-clear-btn');
+        const specialContainer = document.getElementById('special-result-container');
+        const fallbackContainer = document.getElementById('fallback-result-container');
+        const fallbackQueryText = document.getElementById('fallback-query-text');
+        const resultsStats = document.getElementById('results-stats');
+        const photoUploadInput = document.getElementById('photo-upload-input');
+
+        // Photo state (supports local files or uploaded data URLs)
+        const photoState = [
+            { src: '3863.jpg', caption: 'Zeynep Betül Tengirşek - Fotoğraf 1', failed: false },
+            { src: '3864.jpg', caption: 'Zeynep Betül Tengirşek - Fotoğraf 2', failed: false },
+            { src: '3865.jpg', caption: 'Zeynep Betül Tengirşek - Fotoğraf 3', failed: false }
+        ];
+
+        function triggerImageUpload() {
+            photoUploadInput.click();
+        }
+
+        function handleImageError(imgEl, index) {
+            photoState[index].failed = true;
+            imgEl.classList.add('hidden');
+            const placeholder = imgEl.parentElement.querySelector(`[data-photo-placeholder="${index}"]`);
+            if (placeholder) {
+                placeholder.classList.remove('hidden');
+            }
+        }
+
+        function handlePhotoClick(index) {
+            if (photoState[index].failed) {
+                triggerImageUpload();
+            } else {
+                openLightbox(photoState[index].src, photoState[index].caption);
+            }
+        }
+
+        photoUploadInput.addEventListener('change', (e) => {
+            const files = Array.from(e.target.files || []).filter(f => f.type.startsWith('image/'));
+            if (files.length === 0) return;
+
+            files.slice(0, 3).forEach((file, idx) => {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    const dataUrl = event.target.result;
+                    photoState[idx].src = dataUrl;
+                    photoState[idx].failed = false;
+
+                    // Update all matching image elements across Gallery, Knowledge Panel & Images tab
+                    document.querySelectorAll(`[data-photo-img="${idx}"]`).forEach(img => {
+                        img.src = dataUrl;
+                        img.classList.remove('hidden');
+                    });
+                    document.querySelectorAll(`[data-photo-placeholder="${idx}"]`).forEach(ph => {
+                        ph.classList.add('hidden');
+                    });
+                };
+                reader.readAsDataURL(file);
+            });
+
+            // Reset input so selecting the same files again still triggers change
+            photoUploadInput.value = '';
+        });
+
+        // Normalize Turkish text for flexible matching
+        function normalizeText(str) {
+            return str
+                .toLocaleLowerCase('tr-TR')
+                .trim()
+                .replace(/\s+/g, ' ')
+                .replace(/[?!.,]/g, '');
+        }
+
+        function isSpecialQuery(query) {
+            const q = normalizeText(query);
+            return (
+                q.includes('dünyanın en güzel kızı') ||
+                q.includes('dunyanin en guzel kizi') ||
+                q.includes('en güzel kız kim') ||
+                q.includes('en guzel kiz kim') ||
+                q.includes('zeynep betül') ||
+                q.includes('zeynep betul') ||
+                q.includes('tengirşek') ||
+                q.includes('tengirsek')
+            );
+        }
+
+        function performSearch(query) {
+            const trimmed = query.trim();
+            if (!trimmed) return;
+
+            // Update inputs and title
+            homeInput.value = trimmed;
+            resultsInput.value = trimmed;
+            document.title = `${trimmed} - Google'da Ara`;
+
+            // Toggle views
+            homeView.classList.add('hidden');
+            resultsView.classList.remove('hidden');
+
+            if (isSpecialQuery(trimmed)) {
+                specialContainer.classList.remove('hidden');
+                fallbackContainer.classList.add('hidden');
+                resultsStats.textContent = 'Yaklaşık 1.450.000 sonuç bulundu (0,24 saniye)';
+                switchTab('all');
+            } else {
+                specialContainer.classList.add('hidden');
+                fallbackContainer.classList.remove('hidden');
+                fallbackQueryText.textContent = `"${trimmed}"`;
+                resultsStats.textContent = '0 sonuç bulundu (0,12 saniye)';
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function triggerQuickSearch(query) {
+            performSearch(query);
+        }
+
+        function goHome() {
+            resultsView.classList.add('hidden');
+            homeView.classList.remove('hidden');
+            homeInput.value = '';
+            homeClearBtn.classList.add('hidden');
+            document.title = 'Google';
+            homeInput.focus();
+        }
+
+        function switchTab(tabName) {
+            const tabs = document.querySelectorAll('.tab-btn');
+            tabs.forEach(tab => {
+                tab.classList.remove('border-[#1a73e8]', 'text-[#1a73e8]', 'font-medium');
+                tab.classList.add('border-transparent');
+            });
+
+            const activeTab = document.getElementById(`tab-${tabName}`);
+            if (activeTab) {
+                activeTab.classList.add('border-[#1a73e8]', 'text-[#1a73e8]', 'font-medium');
+                activeTab.classList.remove('border-transparent');
+            }
+
+            const contentAll = document.getElementById('content-all');
+            const contentImages = document.getElementById('content-images');
+
+            if (tabName === 'images') {
+                contentAll.classList.add('hidden');
+                contentImages.classList.remove('hidden');
+            } else {
+                contentImages.classList.add('hidden');
+                contentAll.classList.remove('hidden');
+            }
+        }
+
+        // Lightbox Controls
+        function openLightbox(src, caption) {
+            const modal = document.getElementById('lightbox-modal');
+            const img = document.getElementById('lightbox-img');
+            const cap = document.getElementById('lightbox-caption');
+            img.src = src;
+            img.onerror = function () {
+                this.src = `https://placehold.co/600x800/1f2937/ffffff?text=${encodeURIComponent(src)}`;
+            };
+            cap.textContent = caption;
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById('lightbox-modal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // Close lightbox with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+        });
+
+        // Form Submissions
+        document.getElementById('home-search-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            performSearch(homeInput.value);
+        });
+
+        document.getElementById('results-search-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            performSearch(resultsInput.value);
+        });
+
+        // "Kendimi Şanslı Hissediyorum" Button
+        document.getElementById('lucky-btn').addEventListener('click', () => {
+            performSearch('dünyanın en güzel kızı kim');
+        });
+
+        // Clear Buttons
+        homeInput.addEventListener('input', () => {
+            homeClearBtn.classList.toggle('hidden', homeInput.value.length === 0);
+        });
+        homeClearBtn.addEventListener('click', () => {
+            homeInput.value = '';
+            homeClearBtn.classList.add('hidden');
+            homeInput.focus();
+        });
+        resultsClearBtn.addEventListener('click', () => {
+            resultsInput.value = '';
+            resultsInput.focus();
+        });
+    </script>
+</body>
+</html>
